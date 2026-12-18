@@ -43,7 +43,7 @@ main{flex:1}
 .search input::-webkit-search-cancel-button{display:none}
 .clear{flex:none;display:grid;place-items:center;width:30px;height:30px;border:0;background:none;color:var(--muted);padding:0;border-radius:50%}
 .clear:hover{color:var(--gold-light);background:#31291a}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
 .menu-card{position:relative;min-width:0;min-height:238px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:30px 20px 23px;text-align:center;border:1px solid #655331;border-radius:15px;background:linear-gradient(145deg,#22211e,#1b1b1b 72%);box-shadow:0 8px 26px #0003;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
 .menu-card .menu-icon{width:54px;height:54px;color:var(--gold);display:grid;place-items:center;flex:none}
 .menu-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
@@ -108,6 +108,7 @@ main{flex:1}
       <li><a href="https://vesisi.github.io/raccoon/">너구리</a></li>
       <li><a href="https://vesisi.github.io/royal_recipe/">레시피</a></li>
       <li><a href="https://vesisi.github.io/kwons_family/">족보</a></li>
+      <li><a href="https://vesisi.github.io/tank_battle/">탱크 전투</a></li>
     </ul>
   </noscript>
 </main>
@@ -115,15 +116,17 @@ main{flex:1}
 <script>
 "use strict";
 /* 메뉴 추가 시 MENU_ITEMS 배열에 한 줄을 추가하세요.
-   icon: game, recipe, family 또는 link (기본 아이콘)
+   icon: game, recipe, family, tank 또는 link (기본 아이콘)
    별도 이미지, 라이브러리, CSS 파일이 필요하지 않습니다. */
 const MENU_ITEMS = [
   {title:"너구리", icon:"game", description:"너구리 게임", url:"https://vesisi.github.io/raccoon/"},
   {title:"레시피", icon:"recipe", description:"나만의 요리·제과제빵 레시피", url:"https://vesisi.github.io/royal_recipe/"},
   {title:"족보", icon:"family", description:"안동 권씨 가계보", url:"https://vesisi.github.io/kwons_family/"},
+  {title:"탱크 전투", icon:"tank", description:"황금 전차 · 탱크 배틀", url:"https://vesisi.github.io/tank_battle/"},
   // {title:"새 메뉴", icon:"link", description:"메뉴 설명", url:"https://vesisi.github.io/new_menu/"},
 ];
 const ICONS = {
+  tank:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="9" height="30" rx="3"/><rect x="33" y="13" width="9" height="30" rx="3"/><rect x="14" y="13" width="20" height="30" rx="4"/><path d="M21 14V5h6v9M8 19h5m-5 6h5m-5 6h5m-5 6h5m22-18h5m-5 6h5m-5 6h5m-5 6h5"/><circle cx="24" cy="27" r="9"/><path d="M24 27V16"/><circle cx="24" cy="27" r="2" fill="currentColor" stroke="none"/></svg>',
   game:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 14h18c5 0 7.4 4.2 9 12l1.1 6c1 5.1-3.8 7.9-7.4 4.7L29 31H19l-6.7 5.7c-3.6 3.2-8.4.4-7.4-4.7l1.1-6c1.6-7.8 4-12 9-12Z"/><path d="M15 20v10m-5-5h10"/><circle cx="32" cy="23" r="1.6" fill="currentColor" stroke="none"/><circle cx="37" cy="28" r="1.6" fill="currentColor" stroke="none"/></svg>',
   recipe:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 32v-8a8.4 8.4 0 0 1-1-16.7 12 12 0 0 1 24 0A8.4 8.4 0 0 1 35 24v8M13 32h22v9H13zM19 26v6m5-6v6m5-6v6"/></svg>',
   family:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c-5 6-7 10-11 14h5L9 30h12v9h6v-9h12L30 19h5C31 15 29 11 24 5Z"/><path d="M12 42h24"/></svg>',
