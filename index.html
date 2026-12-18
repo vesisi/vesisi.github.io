@@ -3,84 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12336b">
-<title>VESISI · 개인 포털</title>
+<meta name="theme-color" content="#ca145d">
+<title>vesisi.github.io · 개인 포털</title>
 <style>
-:root{color-scheme:light;--bg:#fff;--text:#20262c;--muted:#58636d;--line:#d6dce2;--primary:#1768bd;--navy:#12336b;--nav-gradient:linear-gradient(105deg,#12336b,#149bd7);--header-row:82px;--nav-row:56px;--header-total:calc(var(--header-row) + var(--nav-row))}
+:root{color-scheme:light;--bg:#fff8fb;--text:#4a293a;--muted:#81596e;--line:#f0cddd;--primary:#c51765;--navy:#ca145d;--nav-gradient:linear-gradient(105deg,#ca145d,#cf166a);--header-row:82px;--nav-row:56px;--header-total:calc(var(--header-row) + var(--nav-row))}
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--header-total) + 16px)}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Segoe UI",sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 button{cursor:pointer}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #258ec8;outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e52682;outline-offset:2px}
 [hidden]{display:none!important}
 .wrap{max-width:1280px;width:100%;padding:0 24px;margin:0 auto}
 .common-header{position:sticky;top:0;z-index:30;background:white}
 .header-row{height:var(--header-row);display:grid;grid-template-columns:minmax(44px,1fr) minmax(0,auto) minmax(44px,1fr);align-items:center}
-.home-brand{grid-column:2;grid-row:1;justify-self:center;max-width:100%;color:#12336b;font-size:clamp(27px,5.4vw,45px);font-weight:900;line-height:1.05;white-space:normal;overflow-wrap:anywhere;text-align:center;letter-spacing:-.025em}
-.menu-toggle{grid-column:1;grid-row:1;justify-self:start;display:grid;place-items:center;width:44px;height:44px;padding:8px;background:transparent;border:0;color:#20262c;font-size:25px;line-height:1}
-.github-link{grid-column:3;grid-row:1;justify-self:end;color:#53616b;font-size:14px;white-space:nowrap}
-.github-link:hover{color:#12336b;text-decoration:underline}
-.nav-strip{height:var(--nav-row);background:var(--nav-gradient)}
+.home-brand{grid-column:2;grid-row:1;justify-self:center;max-width:100%;color:#ca145d;font-size:clamp(20px,4.4vw,40px);font-weight:900;line-height:1.05;white-space:nowrap;text-align:center;letter-spacing:-.035em; text-shadow:0 3px 0 #ffe1ed}
+.menu-toggle{grid-column:1;grid-row:1;justify-self:start;display:grid;place-items:center;width:44px;height:44px;padding:8px;background:transparent;border:0;color:#4a293a;font-size:25px;line-height:1}
+.github-link{grid-column:3;grid-row:1;justify-self:end;color:#99637c;font-size:14px;white-space:nowrap}
+.github-link:hover{color:#ca145d;text-decoration:underline}
+.nav-strip{height:var(--nav-row);background:var(--nav-gradient);box-shadow:0 4px 14px #cf17662a}
 .common-nav{height:100%;display:flex;flex-wrap:nowrap;align-items:stretch;overflow:auto;scrollbar-width:none}
 .common-nav::-webkit-scrollbar{display:none}
 .common-nav a{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 22px;color:#fff;white-space:nowrap;font-weight:700;font-size:16px}
-.common-nav a:hover,.common-nav a.active{background:#0003}
-.drawer{position:fixed;top:var(--header-total);bottom:0;left:0;width:min(320px,85vw);background:white;z-index:41;box-shadow:5px 0 20px #0002;overflow:auto}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:17px 22px;color:#12336b;font-weight:800}
-.drawer-close{border:0;background:none;line-height:1;padding:6px;font-size:24px;color:#263949}
-.drawer-nav a{display:block;padding:16px 22px;border-bottom:1px solid var(--line);font-weight:700;color:#263949}
-.drawer-nav a.active,.drawer-nav a:hover{background:#e9f4fb;color:#12336b}
-.menu-shade{position:fixed;top:var(--header-total);right:0;bottom:0;left:0;background:#17203366;border:0;padding:0;width:100%;z-index:40}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#102c5b 0%,#154d80 65%,#156ca5 100%);color:#fff;min-height:284px;display:grid;align-items:center;padding:58px 0}
+.common-nav a:hover,.common-nav a.active{background:#85104055}
+.drawer{position:fixed;top:var(--header-total);bottom:0;left:0;width:min(320px,85vw);background:white;z-index:41;box-shadow:5px 0 20px #b6235920;overflow:auto}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:17px 22px;color:#ca145d;font-weight:800}
+.drawer-close{border:0;background:none;line-height:1;padding:6px;font-size:24px;color:#74324f}
+.drawer-nav a{display:block;padding:16px 22px;border-bottom:1px solid var(--line);font-weight:700;color:#74324f}
+.drawer-nav a.active,.drawer-nav a:hover{background:#fff0f6;color:#ca145d}
+.menu-shade{position:fixed;top:var(--header-total);right:0;bottom:0;left:0;background:#57233e66;border:0;padding:0;width:100%;z-index:40}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 89% 18%,#ffd1e4 0%,transparent 55%),linear-gradient(115deg,#fff0f8 0%,#ffe2ef 55%,#ffc1db 100%);color:#99204d;min-height:284px;display:grid;align-items:center;padding:58px 0}
 .hero-copy{position:relative;z-index:1}
-.hero h1{color:#fff;font-size:clamp(30px,4vw,48px);line-height:1.27;max-width:760px;margin:0 0 16px;font-weight:750;word-break:keep-all;letter-spacing:-.04em}
-.hero p{color:#e2effb;font-size:clamp(15px,1.6vw,18px);line-height:1.7;max-width:700px;margin:0;word-break:keep-all}
-.hero-art{position:absolute;right:0;top:0;width:min(62%,720px);height:100%;pointer-events:none;z-index:0;opacity:.65}
-.hero-rings{stroke:#a0dcff;stroke-width:1;fill:none;opacity:.32;transform-origin:380px 200px;animation:vesisi-ring 12s ease-in-out infinite alternate}
-.hero-network{stroke:#a2e2ff;stroke-width:1.1;fill:none;opacity:.6;animation:vesisi-network 9s ease-in-out infinite alternate}
-.hero-network circle{fill:#bceaff;stroke:none}
-@keyframes vesisi-ring{from{transform:scale(.92)}to{transform:scale(1.1)}}
-@keyframes vesisi-network{from{transform:translate(0,0);opacity:.4}to{transform:translate(12px,-8px);opacity:.85}}
+.hero h1{color:#a91b56;font-size:clamp(30px,4vw,48px);line-height:1.27;max-width:760px;margin:0 0 16px;font-weight:750;word-break:keep-all;letter-spacing:-.04em}
+.hero p{color:#774059;font-size:clamp(15px,1.6vw,18px);line-height:1.7;max-width:700px;margin:0;word-break:keep-all}
+/* Soft heart accents are decorative and require no downloaded assets. */
+.hero-art{position:absolute;right:0;top:0;width:min(48%,600px);height:100%;pointer-events:none;z-index:0;opacity:.85}
+.heart{position:absolute;color:#f28eb9;line-height:1;user-select:none;text-shadow:0 5px 15px #c5176514;animation:float 6s ease-in-out infinite}
+.heart.big{font-size:clamp(150px,23vw,290px);right:12%;top:4%;transform:rotate(-13deg);color:#f592bc72}
+.heart.medium{font-size:clamp(60px,10vw,135px);right:5%;top:48%;transform:rotate(17deg);color:#fff9;animation-delay:-2s}
+.heart.small{font-size:clamp(30px,4.8vw,66px);right:62%;top:25%;transform:rotate(-18deg);animation-delay:-3s}
+.heart.tiny{font-size:clamp(20px,3vw,42px);right:29%;top:9%;color:#fff;animation-delay:-1s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
 main{flex:1}
 .section{padding:36px 24px 44px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid #263949;padding-bottom:12px;margin-bottom:20px}
-.section-head h2{margin:0;color:#20262c;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.04em}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid #f2b7d1;padding-bottom:12px;margin-bottom:20px}
+.section-head h2{margin:0;color:#4a293a;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.04em}
 .count{font-size:13px;color:var(--muted);margin-top:4px}
-.search{height:44px;display:flex;align-items:center;gap:11px;min-width:200px;width:min(100%,300px);border:1px solid var(--line);border-radius:3px;background:#fff;padding:0 12px}
-.search:focus-within{outline:2px solid #258ec8;outline-offset:2px}
-.search-icon{position:relative;width:14px;height:14px;border:2px solid #58636d;border-radius:50%;flex:none;margin-right:3px}
-.search-icon:after{content:"";position:absolute;width:7px;height:2px;background:#58636d;transform:rotate(45deg);right:-5px;bottom:-3px}
-.search input{width:100%;min-width:0;border:0;background:none;color:#20262c;outline:none!important;font-size:14px}
+.search{height:44px;display:flex;align-items:center;gap:11px;min-width:200px;width:min(100%,300px);border:1px solid var(--line);border-radius:999px;background:#fff;padding:0 16px}
+.search:focus-within{outline:2px solid #e52682;outline-offset:2px}
+.search-icon{position:relative;width:14px;height:14px;border:2px solid #81596e;border-radius:50%;flex:none;margin-right:3px}
+.search-icon:after{content:"";position:absolute;width:7px;height:2px;background:#81596e;transform:rotate(45deg);right:-5px;bottom:-3px}
+.search input{width:100%;min-width:0;border:0;background:none;color:#4a293a;outline:none!important;font-size:14px}
 .search input::-webkit-search-cancel-button{display:none}
 .search button{background:none;border:0;color:var(--muted);padding:4px;line-height:1;font-size:22px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{position:relative;display:flex;flex-direction:column;padding:24px;background:#fff;border:1px solid var(--line);border-radius:3px;min-height:205px;min-width:0;overflow-wrap:anywhere;transition:border-color .16s,background .16s}
-.card:hover{border-color:#1768bd;background:#f8fbfd}
-.card .icon{display:grid;place-items:center;width:48px;height:48px;border-radius:5px;background:var(--icon-bg,#edf5fc);font-size:28px;line-height:1;margin:0 0 17px;color:#1766b0}
-.card .arrow{position:absolute;right:22px;top:23px;width:32px;height:32px;border:1px solid #d6dce2;display:grid;place-items:center;color:#1768bd;font-size:24px;line-height:1;border-radius:3px}
-.card:hover .arrow{background:#1768bd;color:white;border-color:#1768bd}
-.card h3{font-size:20px;color:#164e77;margin:0 0 8px;line-height:1.4;letter-spacing:-.03em}
+.card{position:relative;display:flex;flex-direction:column;padding:25px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 7px 24px #b1284e0a;min-height:205px;min-width:0;overflow-wrap:anywhere;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
+.card:hover{border-color:#ec74aa;background:#fffafd;box-shadow:0 10px 24px #c517651c;transform:translateY(-3px)}
+.card .icon{display:grid;place-items:center;width:55px;height:55px;border-radius:18px;background:var(--icon-bg,#ffe4f0);font-size:28px;line-height:1;margin:0 0 17px;color:#c51765}
+.card .arrow{position:absolute;right:22px;top:23px;width:32px;height:32px;border:1px solid #f0cddd;display:grid;place-items:center;color:#c51765;font-size:24px;line-height:1;border-radius:16px}
+.card:hover .arrow{background:#c51765;color:white;border-color:#c51765}
+.card h3{font-size:20px;color:#9c2559;margin:0 0 8px;line-height:1.4;letter-spacing:-.03em}
 .card p{margin:0 0 18px;font-size:15px;color:var(--muted);line-height:1.65;word-break:keep-all}
-.card .path{margin-top:auto;border-top:1px solid #e6ebef;padding-top:13px;color:#536579;font-size:13px}
-.empty{padding:32px;border:1px solid var(--line);border-radius:3px;color:var(--muted);text-align:center}
-.footer{background:#f3f5f6;border-top:1px solid var(--line);margin-top:24px}
+.card .path{margin-top:auto;border-top:1px solid #f7dfeb;padding-top:13px;color:#805269;font-size:13px}
+.empty{padding:32px;border:1px solid var(--line);border-radius:16px;color:var(--muted);text-align:center}
+.footer{background:#fff0f6;border-top:1px solid var(--line);margin-top:24px}
 .footer .wrap{padding:26px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.footer-brand{font-size:20px;font-weight:900;color:#12336b}.footer small{color:#58636d;font-size:14px}
+.footer-brand{font-size:18px;font-weight:900;color:#ca145d}.footer small{color:#81596e;font-size:14px}
 .noscript-links{padding:8px 20px}.noscript-links li{padding:7px}.noscript-links a{text-decoration:underline}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}}
-@media(max-width:860px){:root{--header-row:66px;--nav-row:48px}.wrap{padding-inline:16px}.header-row{grid-template-columns:minmax(44px,1fr) minmax(0,auto) minmax(44px,1fr)}.common-nav{padding:0}.common-nav a{font-size:14px;padding:0 16px}.hero{padding:39px 0;min-height:0}.hero-art{width:85%;opacity:.33}.hero h1{font-size:clamp(25px,6.5vw,36px);margin-bottom:13px}.hero p{font-size:15px}.section{padding:26px 16px 36px}.section-head h2{font-size:21px}.card{padding:18px}.footer .wrap{padding:24px 16px}}
-@media(max-width:640px){.home-brand{font-size:clamp(25px,7.2vw,36px)}.github-link{font-size:12px}.section-head{flex-wrap:wrap;gap:14px;align-items:stretch}.search{width:100%;min-width:0}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:144px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:13px;padding:16px;align-items:start}.card .icon{grid-row:1/span 2;width:44px;height:44px;font-size:26px;margin:0}.card .arrow{right:16px;top:16px;width:28px;height:28px}.card h3{margin:1px 36px 4px 0;font-size:18px}.card p{margin:0 30px 0 0;font-size:14px}.card .path{grid-column:2;margin-top:12px;padding-top:9px}}
-@media(max-width:380px){.common-nav a{padding-inline:12px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.hero-rings,.hero-network{animation:none}.card{transition:none}}
+@media(max-width:860px){:root{--header-row:66px;--nav-row:48px}.wrap{padding-inline:16px}.header-row{grid-template-columns:minmax(44px,1fr) minmax(0,auto) minmax(44px,1fr)}.common-nav{padding:0}.common-nav a{font-size:14px;padding:0 16px}.hero{padding:39px 0;min-height:0}.hero-art{width:54%;opacity:.42}.hero h1{font-size:clamp(25px,6.5vw,36px);margin-bottom:13px}.hero p{font-size:15px}.section{padding:26px 16px 36px}.section-head h2{font-size:21px}.card{padding:18px}.footer .wrap{padding:24px 16px}}
+@media(max-width:640px){.home-brand{font-size:clamp(17px,4.8vw,29px)}.github-link{font-size:12px}.section-head{flex-wrap:wrap;gap:14px;align-items:stretch}.search{width:100%;min-width:0}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:144px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:13px;padding:16px;align-items:start}.card .icon{grid-row:1/span 2;width:44px;height:44px;font-size:26px;margin:0}.card .arrow{right:16px;top:16px;width:28px;height:28px}.card h3{margin:1px 36px 4px 0;font-size:18px}.card p{margin:0 30px 0 0;font-size:14px}.card .path{grid-column:2;margin-top:12px;padding-top:9px}}
+@media(max-width:380px){.github-link{font-size:11px}.home-brand{font-size:clamp(15px,4.8vw,18px)}.common-nav a{padding-inline:12px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.heart{animation:none}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
 <header class="common-header">
 <div class="wrap header-row">
 <button id="menu-toggle" class="menu-toggle" type="button" aria-label="전체 메뉴" aria-controls="drawer" aria-expanded="false">☰</button>
-<a class="home-brand" href="https://vesisi.github.io/">VESISI</a>
+<a class="home-brand" href="https://vesisi.github.io/">vesisi.github.io</a>
 <a class="github-link" href="https://github.com/vesisi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 </div>
 <div class="nav-strip"><nav class="wrap common-nav" aria-label="주 메뉴" id="top-nav"></nav></div>
@@ -91,10 +93,7 @@ main{flex:1}
 </aside>
 </header>
 <section class="hero">
-<svg class="hero-art" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
-<g class="hero-rings"><circle cx="380" cy="200" r="55"/><circle cx="380" cy="200" r="90"/><circle cx="380" cy="200" r="125"/><circle cx="380" cy="200" r="160"/><circle cx="380" cy="200" r="195"/></g>
-<g class="hero-network"><path d="M120 110L240 45L380 110L510 65L550 210L445 310L300 350L205 245L120 110L380 110L445 310L205 245L380 110L550 210L300 350"/><circle cx="120" cy="110" r="3"/><circle cx="240" cy="45" r="4"/><circle cx="380" cy="110" r="5"/><circle cx="510" cy="65" r="3"/><circle cx="550" cy="210" r="4"/><circle cx="445" cy="310" r="5"/><circle cx="300" cy="350" r="3"/><circle cx="205" cy="245" r="4"/></g>
-</svg>
+<div class="hero-art" aria-hidden="true"><span class="heart big">♥</span><span class="heart medium">♥</span><span class="heart small">♥</span><span class="heart tiny">♥</span></div>
 <div class="wrap hero-copy"><h1>나의 개인 포털</h1><p>너구리, 레시피, 족보 등 개인 홈페이지를 한곳에서 이용할 수 있습니다.</p></div>
 </section>
 <main class="wrap section">
@@ -106,7 +105,7 @@ main{flex:1}
 <p class="empty" id="empty" hidden>검색 결과가 없습니다. 다른 이름으로 검색해 주세요.</p>
 <noscript><ul class="noscript-links"><li><a href="https://vesisi.github.io/raccoon/">🦝 너구리</a></li><li><a href="https://vesisi.github.io/royal_recipe/">🍳 레시피</a></li><li><a href="https://vesisi.github.io/kwons_family/">🌳 족보</a></li></ul></noscript>
 </main>
-<footer class="footer"><div class="wrap"><a class="footer-brand" href="https://vesisi.github.io/">VESISI</a><small>vesisi.github.io</small></div></footer>
+<footer class="footer"><div class="wrap"><a class="footer-brand" href="https://vesisi.github.io/">vesisi.github.io</a></div></footer>
 <script>
 "use strict";
 /* ========================================================
@@ -115,10 +114,10 @@ main{flex:1}
    url: 홈페이지 주소 | color: 아이콘 배경색
    ======================================================== */
 const MENU_ITEMS = [
-  {title:"너구리", icon:"🦝", description:"너구리", url:"https://vesisi.github.io/raccoon/", color:"#edf5fc"},
-  {title:"레시피", icon:"🍳", description:"나만의 요리·제과제빵 레시피", url:"https://vesisi.github.io/royal_recipe/", color:"#edf5fc"},
-  {title:"족보", icon:"🌳", description:"안동권씨 종완·종욱이의 가계보", url:"https://vesisi.github.io/kwons_family/", color:"#edf5fc"},
-  // {title:"새 메뉴", icon:"📚", description:"메뉴 설명", url:"https://vesisi.github.io/new_menu/", color:"#e6edf8"},
+  {title:"너구리", icon:"🦝", description:"너구리", url:"https://vesisi.github.io/raccoon/", color:"#fce1ed"},
+  {title:"레시피", icon:"🍳", description:"나만의 요리·제과제빵 레시피", url:"https://vesisi.github.io/royal_recipe/", color:"#ffe6db"},
+  {title:"족보", icon:"🌳", description:"안동권씨 종완·종욱이의 가계보", url:"https://vesisi.github.io/kwons_family/", color:"#f4e3fc"},
+  // {title:"새 메뉴", icon:"📚", description:"메뉴 설명", url:"https://vesisi.github.io/new_menu/", color:"#fce6f4"},
 ];
 const menu=document.getElementById("menu");
 const nav=document.getElementById("top-nav");
@@ -144,7 +143,7 @@ function makeCard(item){
   const card=document.createElement("a");
   card.className="card";
   card.href=url.href;
-  card.style.setProperty("--icon-bg", item.color||"#edf5fc");
+  card.style.setProperty("--icon-bg", item.color||"#ffe4f0");
   const icon=addText(card,"span","icon",item.icon||"🔗");
   icon.setAttribute("aria-hidden","true");
   const arrow=addText(card,"span","arrow","›");
