@@ -2,200 +2,170 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ca145d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="color-scheme" content="dark">
 <title>vesisi.github.io · 개인 포털</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20rx%3D%2214%22%20fill%3D%22%231b1b1b%22%20stroke%3D%22%2369572d%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M11%2020%20L22%2030%20L32%2012%20L42%2030%20L53%2020%20L47%2045%20H17%20Z%22%20fill%3D%22%23d4af37%22%2F%3E%3Cpath%20d%3D%22M18%2050%20H46%22%20stroke%3D%22%23d4af37%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2211%22%20r%3D%223%22%20fill%3D%22%23f1d998%22%2F%3E%3C%2Fsvg%3E">
 <style>
-:root{color-scheme:light;--bg:#fff8fb;--text:#4a293a;--muted:#81596e;--line:#f0cddd;--primary:#c51765;--navy:#ca145d;--nav-gradient:linear-gradient(105deg,#ca145d,#cf166a);--header-row:82px;--nav-row:56px;--header-total:calc(var(--header-row) + var(--nav-row))}
+:root{
+  color-scheme:dark;
+  --bg:#101010;
+  --surface:#1b1b1b;
+  --gold:#d4af37;
+  --gold-light:#f1d998;
+  --text:#eee8db;
+  --muted:#b9ae97;
+  --line:#594a2d;
+  --focus:#f1d998;
+}
 *{box-sizing:border-box}
-html{scroll-padding-top:calc(var(--header-total) + 16px)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Segoe UI",sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+html{min-height:100%;scrollbar-color:#6d5a35 var(--bg)}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,#251f12 0%,#141311 24%,var(--bg) 60%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Segoe UI",sans-serif;line-height:1.6}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 button{cursor:pointer}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e52682;outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:5px}
 [hidden]{display:none!important}
-.wrap{max-width:1280px;width:100%;padding:0 24px;margin:0 auto}
-.common-header{position:sticky;top:0;z-index:30;background:white}
-.header-row{height:var(--header-row);display:grid;grid-template-columns:minmax(44px,1fr) minmax(0,auto) minmax(44px,1fr);align-items:center}
-.home-brand{grid-column:2;grid-row:1;justify-self:center;max-width:100%;color:#ca145d;font-size:clamp(20px,4.4vw,40px);font-weight:900;line-height:1.05;white-space:nowrap;text-align:center;letter-spacing:-.035em; text-shadow:0 3px 0 #ffe1ed}
-.menu-toggle{grid-column:1;grid-row:1;justify-self:start;display:grid;place-items:center;width:44px;height:44px;padding:8px;background:transparent;border:0;color:#4a293a;font-size:25px;line-height:1}
-.github-link{grid-column:3;grid-row:1;justify-self:end;color:#99637c;font-size:14px;white-space:nowrap}
-.github-link:hover{color:#ca145d;text-decoration:underline}
-.nav-strip{height:var(--nav-row);background:var(--nav-gradient);box-shadow:0 4px 14px #cf17662a}
-.common-nav{height:100%;display:flex;flex-wrap:nowrap;align-items:stretch;overflow:auto;scrollbar-width:none}
-.common-nav::-webkit-scrollbar{display:none}
-.common-nav a{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 22px;color:#fff;white-space:nowrap;font-weight:700;font-size:16px}
-.common-nav a:hover,.common-nav a.active{background:#85104055}
-.drawer{position:fixed;top:var(--header-total);bottom:0;left:0;width:min(320px,85vw);background:white;z-index:41;box-shadow:5px 0 20px #b6235920;overflow:auto}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:17px 22px;color:#ca145d;font-weight:800}
-.drawer-close{border:0;background:none;line-height:1;padding:6px;font-size:24px;color:#74324f}
-.drawer-nav a{display:block;padding:16px 22px;border-bottom:1px solid var(--line);font-weight:700;color:#74324f}
-.drawer-nav a.active,.drawer-nav a:hover{background:#fff0f6;color:#ca145d}
-.menu-shade{position:fixed;top:var(--header-total);right:0;bottom:0;left:0;background:#57233e66;border:0;padding:0;width:100%;z-index:40}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 89% 18%,#ffd1e4 0%,transparent 55%),linear-gradient(115deg,#fff0f8 0%,#ffe2ef 55%,#ffc1db 100%);color:#99204d;min-height:284px;display:grid;align-items:center;padding:58px 0}
-.hero-copy{position:relative;z-index:1}
-.hero h1{color:#a91b56;font-size:clamp(30px,4vw,48px);line-height:1.27;max-width:760px;margin:0 0 16px;font-weight:750;word-break:keep-all;letter-spacing:-.04em}
-.hero p{color:#774059;font-size:clamp(15px,1.6vw,18px);line-height:1.7;max-width:700px;margin:0;word-break:keep-all}
-/* Soft heart accents are decorative and require no downloaded assets. */
-.hero-art{position:absolute;right:0;top:0;width:min(48%,600px);height:100%;pointer-events:none;z-index:0;opacity:.85}
-.heart{position:absolute;color:#f28eb9;line-height:1;user-select:none;text-shadow:0 5px 15px #c5176514;animation:float 6s ease-in-out infinite}
-.heart.big{font-size:clamp(150px,23vw,290px);right:12%;top:4%;transform:rotate(-13deg);color:#f592bc72}
-.heart.medium{font-size:clamp(60px,10vw,135px);right:5%;top:48%;transform:rotate(17deg);color:#fff9;animation-delay:-2s}
-.heart.small{font-size:clamp(30px,4.8vw,66px);right:62%;top:25%;transform:rotate(-18deg);animation-delay:-3s}
-.heart.tiny{font-size:clamp(20px,3vw,42px);right:29%;top:9%;color:#fff;animation-delay:-1s}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.wrap{width:min(100% - 40px,1040px);margin-inline:auto}
+.site-header{padding:64px 0 37px;text-align:center}
+.brand{display:inline-flex;flex-direction:column;align-items:center;gap:15px}
+.brand-mark{width:78px;height:78px;display:block;filter:drop-shadow(0 10px 25px #d4af3724)}
+.brand h1{margin:0;color:var(--gold-light);font-size:clamp(26px,5.8vw,43px);font-weight:800;letter-spacing:-.045em;line-height:1.2;overflow-wrap:anywhere}
+.subtitle{margin:11px 0 0;color:var(--muted);font-size:15px;letter-spacing:.015em}
 main{flex:1}
-.section{padding:36px 24px 44px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid #f2b7d1;padding-bottom:12px;margin-bottom:20px}
-.section-head h2{margin:0;color:#4a293a;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.04em}
-.count{font-size:13px;color:var(--muted);margin-top:4px}
-.search{height:44px;display:flex;align-items:center;gap:11px;min-width:200px;width:min(100%,300px);border:1px solid var(--line);border-radius:999px;background:#fff;padding:0 16px}
-.search:focus-within{outline:2px solid #e52682;outline-offset:2px}
-.search-icon{position:relative;width:14px;height:14px;border:2px solid #81596e;border-radius:50%;flex:none;margin-right:3px}
-.search-icon:after{content:"";position:absolute;width:7px;height:2px;background:#81596e;transform:rotate(45deg);right:-5px;bottom:-3px}
-.search input{width:100%;min-width:0;border:0;background:none;color:#4a293a;outline:none!important;font-size:14px}
+.tools{padding:23px 0 18px;display:flex;justify-content:flex-end;align-items:center;border-top:1px solid var(--line)}
+.search{width:min(100%,300px);min-height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #51452d;border-radius:999px;background:#181816;color:var(--muted)}
+.search:focus-within{border-color:var(--gold);outline:1px solid var(--gold)}
+.search svg{flex:none;color:var(--gold);width:18px;height:18px}
+.search input{width:100%;min-width:0;border:0;outline:0;color:var(--text);background:transparent;font-size:14px}
+.search input::placeholder{color:#a99e87}
 .search input::-webkit-search-cancel-button{display:none}
-.search button{background:none;border:0;color:var(--muted);padding:4px;line-height:1;font-size:22px}
+.clear{flex:none;display:grid;place-items:center;width:30px;height:30px;border:0;background:none;color:var(--muted);padding:0;border-radius:50%}
+.clear:hover{color:var(--gold-light);background:#31291a}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{position:relative;display:flex;flex-direction:column;padding:25px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 7px 24px #b1284e0a;min-height:205px;min-width:0;overflow-wrap:anywhere;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
-.card:hover{border-color:#ec74aa;background:#fffafd;box-shadow:0 10px 24px #c517651c;transform:translateY(-3px)}
-.card .icon{display:grid;place-items:center;width:55px;height:55px;border-radius:18px;background:var(--icon-bg,#ffe4f0);font-size:28px;line-height:1;margin:0 0 17px;color:#c51765}
-.card .arrow{position:absolute;right:22px;top:23px;width:32px;height:32px;border:1px solid #f0cddd;display:grid;place-items:center;color:#c51765;font-size:24px;line-height:1;border-radius:16px}
-.card:hover .arrow{background:#c51765;color:white;border-color:#c51765}
-.card h3{font-size:20px;color:#9c2559;margin:0 0 8px;line-height:1.4;letter-spacing:-.03em}
-.card p{margin:0 0 18px;font-size:15px;color:var(--muted);line-height:1.65;word-break:keep-all}
-.card .path{margin-top:auto;border-top:1px solid #f7dfeb;padding-top:13px;color:#805269;font-size:13px}
-.empty{padding:32px;border:1px solid var(--line);border-radius:16px;color:var(--muted);text-align:center}
-.footer{background:#fff0f6;border-top:1px solid var(--line);margin-top:24px}
-.footer .wrap{padding:26px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.footer-brand{font-size:18px;font-weight:900;color:#ca145d}.footer small{color:#81596e;font-size:14px}
-.noscript-links{padding:8px 20px}.noscript-links li{padding:7px}.noscript-links a{text-decoration:underline}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}}
-@media(max-width:860px){:root{--header-row:66px;--nav-row:48px}.wrap{padding-inline:16px}.header-row{grid-template-columns:minmax(44px,1fr) minmax(0,auto) minmax(44px,1fr)}.common-nav{padding:0}.common-nav a{font-size:14px;padding:0 16px}.hero{padding:39px 0;min-height:0}.hero-art{width:54%;opacity:.42}.hero h1{font-size:clamp(25px,6.5vw,36px);margin-bottom:13px}.hero p{font-size:15px}.section{padding:26px 16px 36px}.section-head h2{font-size:21px}.card{padding:18px}.footer .wrap{padding:24px 16px}}
-@media(max-width:640px){.home-brand{font-size:clamp(17px,4.8vw,29px)}.github-link{font-size:12px}.section-head{flex-wrap:wrap;gap:14px;align-items:stretch}.search{width:100%;min-width:0}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:144px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:13px;padding:16px;align-items:start}.card .icon{grid-row:1/span 2;width:44px;height:44px;font-size:26px;margin:0}.card .arrow{right:16px;top:16px;width:28px;height:28px}.card h3{margin:1px 36px 4px 0;font-size:18px}.card p{margin:0 30px 0 0;font-size:14px}.card .path{grid-column:2;margin-top:12px;padding-top:9px}}
-@media(max-width:380px){.github-link{font-size:11px}.home-brand{font-size:clamp(15px,4.8vw,18px)}.common-nav a{padding-inline:12px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.heart{animation:none}.card{transition:none}.card:hover{transform:none}}
+.menu-card{position:relative;min-width:0;min-height:238px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:30px 20px 23px;text-align:center;border:1px solid #655331;border-radius:15px;background:linear-gradient(145deg,#22211e,#1b1b1b 72%);box-shadow:0 8px 26px #0003;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.menu-card .menu-icon{width:54px;height:54px;color:var(--gold);display:grid;place-items:center;flex:none}
+.menu-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.menu-card h2{margin:0;color:var(--gold-light);font-size:22px;line-height:1.3;letter-spacing:-.035em;overflow-wrap:anywhere}
+.menu-card p{margin:-5px 0 0;font-size:13px;color:var(--muted);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.arrow{display:grid;place-items:center;width:29px;height:29px;margin-top:2px;border:1px solid #6c5934;border-radius:50%;color:var(--gold);transition:background .18s ease,color .18s ease}
+.arrow svg{width:15px;height:15px}
+@media(hover:hover){.menu-card:hover{transform:translateY(-4px);border-color:var(--gold);background:#27241b;box-shadow:0 12px 32px #0005,0 0 24px #d4af3710}.menu-card:hover .arrow{color:#14120e;background:var(--gold);border-color:var(--gold)}}
+.menu-card:active{transform:scale(.99)}
+.results{margin:0 0 12px;color:var(--muted);font-size:13px}
+.empty{margin:0;padding:45px 18px;text-align:center;font-size:15px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.footer{padding:42px 0 27px;text-align:center;font-size:13px;color:#a99a7e}
+.footer a:hover{color:var(--gold-light)}
+.noscript-links{display:grid;gap:12px;padding:0;list-style:none}
+.noscript-links a{display:block;padding:16px;border:1px solid var(--line);border-radius:12px;color:var(--gold-light)}
+@media(max-width:760px){
+  .wrap{width:min(100% - 32px,1040px)}
+  .site-header{padding:42px 0 28px}
+  .brand-mark{width:68px;height:68px}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+  .menu-card{min-height:205px;padding:23px 14px 19px}
+  .menu-card h2{font-size:20px}
+}
+@media(max-width:470px){
+  .site-header{padding:33px 0 25px}
+  .brand{gap:12px}
+  .brand-mark{width:62px;height:62px}
+  .tools{padding:17px 0 13px}
+  .search{width:100%}
+  .grid{grid-template-columns:1fr;gap:11px}
+  .menu-card{min-height:102px;padding:18px 15px;display:grid;grid-template-columns:51px minmax(0,1fr) 28px;grid-template-rows:auto auto;column-gap:15px;row-gap:4px;text-align:left;justify-content:stretch;align-items:center;border-radius:12px}
+  .menu-card .menu-icon{width:44px;height:44px;grid-column:1;grid-row:1/span 2;justify-self:center}
+  .menu-card h2{grid-column:2;grid-row:1;align-self:end;font-size:18px}
+  .menu-card p{grid-column:2;grid-row:2;align-self:start;margin:0;font-size:12px}
+  .menu-card .arrow{grid-column:3;grid-row:1/span 2;margin:0;width:28px;height:28px}
+  .footer{padding:30px 0 22px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.menu-card:hover,.menu-card:active{transform:none}}
 </style>
 </head>
 <body>
-<header class="common-header">
-<div class="wrap header-row">
-<button id="menu-toggle" class="menu-toggle" type="button" aria-label="전체 메뉴" aria-controls="drawer" aria-expanded="false">☰</button>
-<a class="home-brand" href="https://vesisi.github.io/">vesisi.github.io</a>
-<a class="github-link" href="https://github.com/vesisi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-</div>
-<div class="nav-strip"><nav class="wrap common-nav" aria-label="주 메뉴" id="top-nav"></nav></div>
-<button class="menu-shade" id="menu-shade" type="button" aria-label="메뉴 닫기" hidden></button>
-<aside class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
-<div class="drawer-head">전체 메뉴<button type="button" id="drawer-close" class="drawer-close" aria-label="전체 메뉴 닫기">×</button></div>
-<nav id="drawer-nav" class="drawer-nav"></nav>
-</aside>
+<header class="site-header wrap">
+  <a class="brand" href="https://vesisi.github.io/" aria-label="vesisi.github.io 홈">
+    <svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="14" fill="#1b1b1b" stroke="#69572d" stroke-width="1"/><path d="M11 20 L22 30 L32 12 L42 30 L53 20 L47 45 H17 Z" fill="#d4af37"/><path d="M18 50 H46" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="11" r="3" fill="#f1d998"/></svg>
+    <h1>vesisi.github.io</h1>
+  </a>
+  <p class="subtitle">나의 개인 포털</p>
 </header>
-<section class="hero">
-<div class="hero-art" aria-hidden="true"><span class="heart big">♥</span><span class="heart medium">♥</span><span class="heart small">♥</span><span class="heart tiny">♥</span></div>
-<div class="wrap hero-copy"><h1>나의 개인 포털</h1><p>너구리, 레시피, 족보 등 개인 홈페이지 입니다.</p></div>
-</section>
-<main class="wrap section">
-<div class="section-head">
-<div><h2>전체 메뉴</h2><div class="count" id="count" aria-live="polite"></div></div>
-<label class="search"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="메뉴 검색" aria-label="메뉴 검색" autocomplete="off"><button id="clear" type="button" aria-label="검색어 지우기" hidden>×</button></label>
-</div>
-<nav class="grid" id="menu" aria-label="홈페이지 메뉴"></nav>
-<p class="empty" id="empty" hidden>검색 결과가 없습니다. 다른 이름으로 검색해 주세요.</p>
-<noscript><ul class="noscript-links"><li><a href="https://vesisi.github.io/raccoon/">🦝 너구리</a></li><li><a href="https://vesisi.github.io/royal_recipe/">🍳 레시피</a></li><li><a href="https://vesisi.github.io/kwons_family/">🌳 족보</a></li></ul></noscript>
+<main class="wrap">
+  <div class="tools" id="tools" hidden>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.3 15.3 5 5" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="메뉴 검색" aria-label="메뉴 검색" autocomplete="off">
+      <button class="clear" id="clear" type="button" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+    </label>
+  </div>
+  <p id="results" class="results" aria-live="polite" hidden></p>
+  <nav id="menu" class="grid" aria-label="홈페이지 메뉴"></nav>
+  <p id="empty" class="empty" hidden>검색 결과가 없습니다.</p>
+  <noscript>
+    <ul class="noscript-links">
+      <li><a href="https://vesisi.github.io/raccoon/">너구리</a></li>
+      <li><a href="https://vesisi.github.io/royal_recipe/">레시피</a></li>
+      <li><a href="https://vesisi.github.io/kwons_family/">족보</a></li>
+    </ul>
+  </noscript>
 </main>
-<footer class="footer"><div class="wrap"><a class="footer-brand" href="https://vesisi.github.io/">vesisi.github.io</a></div></footer>
+<footer class="footer wrap"><a href="https://vesisi.github.io/">© vesisi.github.io</a></footer>
 <script>
 "use strict";
-/* ========================================================
-   메뉴를 추가할 때 아래 MENU_ITEMS에 객체 한 줄만 추가하세요.
-   title: 표시 이름 | icon: 이모지 | description: 설명
-   url: 홈페이지 주소 | color: 아이콘 배경색
-   ======================================================== */
+/* 메뉴 추가 시 MENU_ITEMS 배열에 한 줄을 추가하세요.
+   icon: game, recipe, family 또는 link (기본 아이콘)
+   별도 이미지, 라이브러리, CSS 파일이 필요하지 않습니다. */
 const MENU_ITEMS = [
-  {title:"너구리", icon:"🦝", description:"너구리", url:"https://vesisi.github.io/raccoon/", color:"#fce1ed"},
-  {title:"레시피", icon:"🍳", description:"나만의 요리·제과제빵 레시피", url:"https://vesisi.github.io/royal_recipe/", color:"#ffe6db"},
-  {title:"족보", icon:"🌳", description:"안동권씨 종완·종욱이의 가계보", url:"https://vesisi.github.io/kwons_family/", color:"#f4e3fc"},
-  // {title:"새 메뉴", icon:"📚", description:"메뉴 설명", url:"https://vesisi.github.io/new_menu/", color:"#fce6f4"},
+  {title:"너구리", icon:"game", description:"너구리 게임", url:"https://vesisi.github.io/raccoon/"},
+  {title:"레시피", icon:"recipe", description:"나만의 요리·제과제빵 레시피", url:"https://vesisi.github.io/royal_recipe/"},
+  {title:"족보", icon:"family", description:"안동 권씨 가계보", url:"https://vesisi.github.io/kwons_family/"},
+  // {title:"새 메뉴", icon:"link", description:"메뉴 설명", url:"https://vesisi.github.io/new_menu/"},
 ];
-const menu=document.getElementById("menu");
-const nav=document.getElementById("top-nav");
-const drawer=document.getElementById("drawer-nav");
-const toggle=document.getElementById("menu-toggle");
-const panel=document.getElementById("drawer");
-const shade=document.getElementById("menu-shade");
-
-const search=document.getElementById("search");
-const clear=document.getElementById("clear");
-const count=document.getElementById("count");
-const empty=document.getElementById("empty");
-function addText(parent,tag,className,text){
-  const el=document.createElement(tag);
-  if(className) el.className=className;
-  el.textContent=text;
-  parent.append(el);
-  return el;
-}
+const ICONS = {
+  game:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 14h18c5 0 7.4 4.2 9 12l1.1 6c1 5.1-3.8 7.9-7.4 4.7L29 31H19l-6.7 5.7c-3.6 3.2-8.4.4-7.4-4.7l1.1-6c1.6-7.8 4-12 9-12Z"/><path d="M15 20v10m-5-5h10"/><circle cx="32" cy="23" r="1.6" fill="currentColor" stroke="none"/><circle cx="37" cy="28" r="1.6" fill="currentColor" stroke="none"/></svg>',
+  recipe:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 32v-8a8.4 8.4 0 0 1-1-16.7 12 12 0 0 1 24 0A8.4 8.4 0 0 1 35 24v8M13 32h22v9H13zM19 26v6m5-6v6m5-6v6"/></svg>',
+  family:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c-5 6-7 10-11 14h5L9 30h12v9h6v-9h12L30 19h5C31 15 29 11 24 5Z"/><path d="M12 42h24"/></svg>',
+  link:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 28a9 9 0 0 0 13 0l7-7A9 9 0 0 0 27 8l-4 4M28 20a9 9 0 0 0-13 0l-7 7a9 9 0 0 0 13 13l4-4"/></svg>'
+};
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>';
+const menu=document.getElementById("menu"), search=document.getElementById("search"), clear=document.getElementById("clear"), results=document.getElementById("results"), empty=document.getElementById("empty");
+function addText(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node;}
 function makeCard(item){
-  const url=new URL(item.url);
-  if(url.protocol!=="https:"&&url.protocol!=="http:")return null;
+  let url;
+  try{url=new URL(item.url,location.href)}catch{return null;}
+  if(!["https:","http:"].includes(url.protocol))return null;
   const card=document.createElement("a");
-  card.className="card";
-  card.href=url.href;
-  card.style.setProperty("--icon-bg", item.color||"#ffe4f0");
-  const icon=addText(card,"span","icon",item.icon||"🔗");
-  icon.setAttribute("aria-hidden","true");
-  const arrow=addText(card,"span","arrow","›");
-  arrow.setAttribute("aria-hidden","true");
-  addText(card,"h3","",item.title);
-  const description=item.description&&item.description!==item.title?item.description:"";
-  if(description) addText(card,"p","",description);
-
-  addText(card,"div","path",url.pathname);
+  card.className="menu-card";card.href=url.href;
+  const icon=document.createElement("span");
+  icon.className="menu-icon";icon.setAttribute("aria-hidden","true");
+  icon.innerHTML=Object.hasOwn(ICONS,item.icon)?ICONS[item.icon]:ICONS.link;
+  card.append(icon);
+  addText(card,"h2",item.title);
+  addText(card,"p",item.description||"");
+  const arrow=document.createElement("span");
+  arrow.className="arrow";arrow.setAttribute("aria-hidden","true");arrow.innerHTML=ARROW;card.append(arrow);
   return card;
 }
 function render(){
   const query=search.value.trim().toLocaleLowerCase("ko");
-  const items=MENU_ITEMS.filter(item=>[item.title,item.description,item.url].some(v=>String(v||"").toLocaleLowerCase("ko").includes(query)));
   menu.replaceChildren();
-  let visible=0;
-  for(const item of items){
+  let count=0;
+  for(const item of MENU_ITEMS){
+    if(![item.title,item.description,item.url].some(v=>String(v||"").toLocaleLowerCase("ko").includes(query)))continue;
     const card=makeCard(item);
-    if(card){menu.append(card);visible++;}
+    if(card){menu.append(card);count++;}
   }
-  count.textContent=query?visible+"개 검색 결과":"전체 "+visible+"개";
-  clear.hidden=!query;
-  empty.hidden=visible!==0;
+  clear.hidden=!search.value;
+  results.textContent=query?count+"개 검색 결과":"";
+  results.hidden=!query;
+  empty.hidden=count!==0;
 }
-function navLink(container,label,url,current=false){
-  const a=addText(container,"a",current?"active":"",label);
-  a.href=url;
-  if(current) a.setAttribute("aria-current","page");
-  return a;
-}
-function initNav(){
-  for(const container of [nav,drawer]){
-    navLink(container,"홈","https://vesisi.github.io/",true);
-    MENU_ITEMS.forEach(item=>{
-      const url=new URL(item.url);
-      if(url.protocol==="https:"||url.protocol==="http:")navLink(container,item.title,url.href);
-    });
-  }
-}
-function menuOpen(open){
-  panel.hidden=!open;
-  shade.hidden=!open;
-  toggle.setAttribute("aria-expanded",String(open));
-}
-toggle.addEventListener("click",()=>menuOpen(panel.hidden));
-shade.addEventListener("click",()=>{menuOpen(false);toggle.focus();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){menuOpen(false);toggle.focus();}});
-document.getElementById("drawer-close").addEventListener("click",()=>{menuOpen(false);toggle.focus();});
-initNav();
 search.addEventListener("input",render);
 clear.addEventListener("click",()=>{search.value="";render();search.focus();});
 search.addEventListener("keydown",event=>{if(event.key==="Escape"){search.value="";render();}});
+document.getElementById("tools").hidden=false;
 render();
 </script>
 </body>
